@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rehab Tracker L4-L5</title>
+  <meta name="description" content="Web app per tracciare esercizi lombari, timer e diario del dolore.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="assets/icon.png" alt="Icona" class="logo">
+      <div>
+        <h1>Rehab Tracker</h1>
+        <p class="subtitle">Protocollo 12 settimane • L4-L5</p>
+      </div>
+    </div>
+    <nav class="controls">
+      <label>Settimana
+        <select id="weekSelect"></select>
+      </label>
+      <label>Giorno
+        <select id="daySelect"></select>
+      </label>
+      <button id="newDayBtn" class="secondary">Nuova sessione</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="sessionPanel">
+      <h2>Sessione Giornaliera</h2>
+      <div class="prepain">
+        <label>Dolore <strong>pre</strong> (0–10)
+          <input type="range" id="painPre" min="0" max="10" step="1" value="0">
+          <span id="painPreVal">0</span>
+        </label>
+      </div>
+
+      <div id="exerciseCard" class="exercise-card">
+        <div class="exercise-info">
+          <h3 id="exerciseName">—</h3>
+          <p id="exerciseDesc" class="muted">Premi “Avvia sessione” per iniziare.</p>
+          <div class="badges">
+            <span class="badge" id="phaseBadge">Fase 1</span>
+            <span class="badge" id="restBadge">Recupero: <span id="restSec">30</span>s</span>
+          </div>
+        </div>
+        <div class="timer">
+          <div id="timerDisplay">00:00</div>
+          <div class="timer-buttons">
+            <button id="startBtn">Avvia</button>
+            <button id="pauseBtn" class="secondary">Pausa</button>
+            <button id="resetBtn" class="ghost">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-actions">
+        <button id="markDoneBtn" class="success">Segna completato</button>
+        <button id="nextBtn" class="primary">Prossimo esercizio</button>
+        <button id="skipRestBtn" class="ghost">Salta recupero</button>
+      </div>
+
+      <div class="postpain hidden" id="postPainBlock">
+        <label>Dolore <strong>post</strong> (0–10)
+          <input type="range" id="painPost" min="0" max="10" step="1" value="0">
+          <span id="painPostVal">0</span>
+        </label>
+        <label>Note
+          <textarea id="noteText" rows="3" placeholder="Come è andata oggi?"></textarea>
+        </label>
+        <button id="saveDayBtn" class="primary">Salva giornata</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Tabella Settimanale</h2>
+      <div class="table-wrap">
+        <table id="weekTable">
+          <thead>
+            <tr>
+              <th>Giorno</th>
+              <th>Completato</th>
+              <th>Dolore Pre</th>
+              <th>Dolore Post</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="export-actions">
+        <button id="exportBtn" class="secondary">Esporta dati (JSON)</button>
+        <label for="importFile" class="btn-file">Importa dati</label>
+        <input type="file" id="importFile" accept="application/json" hidden>
+        <button id="resetWeekBtn" class="ghost">Reset settimana</button>
+        <button id="printBtn" class="ghost">Stampa/Salva PDF</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <details>
+        <summary><strong>Impostazioni Routine</strong> (facoltative)</summary>
+        <p class="muted">Modifica durata esercizi, recuperi e contenuto routine. I cambi valgono dalla prossima sessione.</p>
+        <div class="settings-grid">
+          <label>Recupero tra esercizi (s)
+            <input type="number" id="restInput" min="0" value="30">
+          </label>
+          <label>Durata default esercizi (s)
+            <input type="number" id="durInput" min="10" value="40">
+          </label>
+        </div>
+        <label>Routine (JSON)
+          <textarea id="routineJson" rows="10" spellcheck="false"></textarea>
+        </label>
+        <div class="settings-actions">
+          <button id="applyRoutineBtn" class="primary">Applica routine</button>
+          <button id="restoreRoutineBtn" class="ghost">Ripristina default</button>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>© 2025 Diego • Rehab Tracker</span>
+    <span id="statusMsg" class="muted"></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
